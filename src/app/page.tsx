@@ -26,7 +26,7 @@ export default function Home() {
       <div className="max-w-7xl mx-auto px-6 py-12">
         {/* Featured Products */}
         <section className="mb-16">
-          <h2 className="text-2xl font-bold text-gray-900 mb-8">
+          <h2 className="text-2xl font-bold text-rose-400 mb-8">
             Featured Products
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -38,7 +38,7 @@ export default function Home() {
 
         {/* Shop by Category */}
         <section>
-          <h2 className="text-2xl font-bold text-gray-900 mb-8">
+          <h2 className="text-2xl font-bold text-rose-400 mb-8">
             Shop by Category
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">

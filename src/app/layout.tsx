@@ -27,17 +27,17 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-50`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-pink-50/30`}
       >
-        <nav className="sticky top-0 z-50 bg-white border-b border-gray-200">
+        <nav className="sticky top-0 z-50 bg-white/90 backdrop-blur-sm border-b border-pink-100">
           <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-            <Link href="/" className="text-xl font-bold text-pink-600">
+            <Link href="/" className="text-xl font-bold text-rose-400">
               GlamCart
             </Link>
             <div className="flex items-center gap-6">
               <Link
                 href="/products"
-                className="text-gray-600 hover:text-gray-900 font-medium transition-colors"
+                className="text-rose-300 hover:text-rose-400 font-medium transition-colors"
               >
                 Products
               </Link>
