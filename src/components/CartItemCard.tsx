@@ -21,7 +21,7 @@ export default function CartItemCard({ item, onUpdate }: CartItemCardProps) {
   const [quantity, setQuantity] = useState(item.quantity);
   const [updating, setUpdating] = useState(false);
 
-  const lineTotal = (item.price * quantity).toFixed(2);
+  const lineTotal = (Number(item.price) * quantity).toFixed(2);
 
   async function handleQuantityChange(newQty: number) {
     if (updating || newQty < 1) return;
@@ -88,10 +88,10 @@ export default function CartItemCard({ item, onUpdate }: CartItemCardProps) {
           {item.name}
         </Link>
         <p className="text-rose-400 text-sm mt-1">
-          ${item.price.toFixed(2)}
+          ${Number(item.price).toFixed(2)}
         </p>
         <p className="text-sm text-gray-500 mt-0.5">
-          {quantity} x ${item.price.toFixed(2)} = ${lineTotal}
+          {quantity} x ${Number(item.price).toFixed(2)} = ${lineTotal}
         </p>
       </div>
 

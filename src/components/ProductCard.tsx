@@ -30,7 +30,7 @@ export default function ProductCard({ product }: ProductCardProps) {
             {product.name}
           </h3>
           <p className="text-base font-semibold text-gray-900 mt-2">
-            ${product.price.toFixed(2)}
+            ${Number(product.price).toFixed(2)}
           </p>
         </div>
       </Link>

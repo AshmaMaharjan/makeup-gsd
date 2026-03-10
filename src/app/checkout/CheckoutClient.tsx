@@ -28,7 +28,7 @@ export default function CheckoutClient({ items }: CheckoutClientProps) {
   const [serverError, setServerError] = useState("");
 
   const total = items.reduce(
-    (sum, item) => sum + item.price * item.quantity,
+    (sum, item) => sum + Number(item.price) * item.quantity,
     0
   );
 
@@ -189,7 +189,7 @@ export default function CheckoutClient({ items }: CheckoutClientProps) {
                   <span className="text-gray-400">x{item.quantity}</span>
                 </span>
                 <span className="text-gray-800 font-medium">
-                  ${(item.price * item.quantity).toFixed(2)}
+                  ${(Number(item.price) * item.quantity).toFixed(2)}
                 </span>
               </div>
             ))}

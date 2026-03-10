@@ -19,7 +19,7 @@ async function setup() {
 
   for (const statement of statements) {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    await (sql as any)(statement);
+    await (sql as any).query(statement);
     const firstLine = statement.split("\n")[0];
     console.log(`  ✓ ${firstLine}`);
   }
