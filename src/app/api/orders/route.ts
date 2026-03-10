@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import db from "@/lib/db";
+import sql from "@/lib/db";
 import { getSession } from "@/lib/auth";
 
 export async function POST(request: Request) {
@@ -26,14 +26,12 @@ export async function POST(request: Request) {
     }
 
     // Fetch cart items with prices
-    const cartItems = db
-      .prepare(
-        `SELECT ci.id, ci.productId, ci.quantity, p.price
-         FROM cart_items ci
-         JOIN products p ON ci.productId = p.id
-         WHERE ci.userId = ?`
-      )
-      .all(session.userId) as {
+    const cartItems = await sql`
+      SELECT ci.id, ci."productId", ci.quantity, p.price
+      FROM cart_items ci
+      JOIN products p ON ci."productId" = p.id
+      WHERE ci."userId" = ${session.userId}
+    ` as {
       id: number;
       productId: number;
       quantity: number;
@@ -46,45 +44,34 @@ export async function POST(request: Request) {
 
     // Calculate total
     const totalAmount = cartItems.reduce(
-      (sum, item) => sum + item.price * item.quantity,
+      (sum, item) => sum + Number(item.price) * item.quantity,
       0
     );
 
-    // Use transaction to atomically create order, items, and clear cart
-    const createOrder = db.transaction(() => {
-      const orderResult = db
-        .prepare(
-          `INSERT INTO orders (userId, status, totalAmount, shippingName, shippingAddress, shippingCity, shippingZip)
-           VALUES (?, 'confirmed', ?, ?, ?, ?, ?)`
-        )
-        .run(
-          session.userId,
-          totalAmount,
-          shippingName.trim(),
-          shippingAddress.trim(),
-          shippingCity.trim(),
-          shippingZip.trim()
-        );
+    const trimmedName = shippingName.trim();
+    const trimmedAddress = shippingAddress.trim();
+    const trimmedCity = shippingCity.trim();
+    const trimmedZip = shippingZip.trim();
 
-      const orderId = orderResult.lastInsertRowid;
+    // Create order
+    const orderResult = await sql`
+      INSERT INTO orders ("userId", status, "totalAmount", "shippingName", "shippingAddress", "shippingCity", "shippingZip")
+      VALUES (${session.userId}, 'confirmed', ${totalAmount}, ${trimmedName}, ${trimmedAddress}, ${trimmedCity}, ${trimmedZip})
+      RETURNING id
+    `;
 
-      const insertItem = db.prepare(
-        `INSERT INTO order_items (orderId, productId, quantity, priceAtPurchase)
-         VALUES (?, ?, ?, ?)`
-      );
+    const orderId = orderResult[0].id;
 
-      for (const item of cartItems) {
-        insertItem.run(orderId, item.productId, item.quantity, item.price);
-      }
+    // Insert order items
+    for (const item of cartItems) {
+      await sql`
+        INSERT INTO order_items ("orderId", "productId", quantity, "priceAtPurchase")
+        VALUES (${orderId}, ${item.productId}, ${item.quantity}, ${item.price})
+      `;
+    }
 
-      db.prepare("DELETE FROM cart_items WHERE userId = ?").run(
-        session.userId
-      );
-
-      return orderId;
-    });
-
-    const orderId = createOrder();
+    // Clear cart
+    await sql`DELETE FROM cart_items WHERE "userId" = ${session.userId}`;
 
     return NextResponse.json({ orderId: Number(orderId) }, { status: 201 });
   } catch (error) {

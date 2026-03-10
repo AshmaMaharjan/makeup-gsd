@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import db from "@/lib/db";
+import sql from "@/lib/db";
 import { getSession } from "@/lib/auth";
 
 interface RouteParams {
@@ -31,14 +31,9 @@ export async function PUT(request: Request, { params }: RouteParams) {
     }
 
     if (quantity < 1) {
-      // Delete the item if quantity is less than 1
-      db.prepare(
-        "DELETE FROM cart_items WHERE id = ? AND userId = ?"
-      ).run(cartItemId, session.userId);
+      await sql`DELETE FROM cart_items WHERE id = ${cartItemId} AND "userId" = ${session.userId}`;
     } else {
-      db.prepare(
-        "UPDATE cart_items SET quantity = ? WHERE id = ? AND userId = ?"
-      ).run(quantity, cartItemId, session.userId);
+      await sql`UPDATE cart_items SET quantity = ${quantity} WHERE id = ${cartItemId} AND "userId" = ${session.userId}`;
     }
 
     return NextResponse.json({ success: true });
@@ -65,9 +60,7 @@ export async function DELETE(request: Request, { params }: RouteParams) {
       return NextResponse.json({ error: "Invalid id" }, { status: 400 });
     }
 
-    db.prepare(
-      "DELETE FROM cart_items WHERE id = ? AND userId = ?"
-    ).run(cartItemId, session.userId);
+    await sql`DELETE FROM cart_items WHERE id = ${cartItemId} AND "userId" = ${session.userId}`;
 
     return NextResponse.json({ success: true });
   } catch (error) {

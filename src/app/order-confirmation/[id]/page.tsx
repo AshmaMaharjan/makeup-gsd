@@ -1,7 +1,9 @@
+export const dynamic = "force-dynamic";
+
 import { redirect, notFound } from "next/navigation";
 import Link from "next/link";
 import { getSession } from "@/lib/auth";
-import db from "@/lib/db";
+import sql from "@/lib/db";
 import type { Order } from "@/types/product";
 
 interface OrderItemRow {
@@ -42,22 +44,21 @@ export default async function OrderConfirmationPage({
     notFound();
   }
 
-  const order = db
-    .prepare("SELECT * FROM orders WHERE id = ? AND userId = ?")
-    .get(orderId, session.userId) as Order | undefined;
+  const orderRows = await sql`
+    SELECT * FROM orders WHERE id = ${orderId} AND "userId" = ${session.userId}
+  ` as Order[];
+  const order = orderRows[0];
 
   if (!order) {
     notFound();
   }
 
-  const orderItems = db
-    .prepare(
-      `SELECT oi.*, p.name, p.imageUrl
-       FROM order_items oi
-       JOIN products p ON oi.productId = p.id
-       WHERE oi.orderId = ?`
-    )
-    .all(orderId) as OrderItemRow[];
+  const orderItems = await sql`
+    SELECT oi.*, p.name, p."imageUrl"
+    FROM order_items oi
+    JOIN products p ON oi."productId" = p.id
+    WHERE oi."orderId" = ${orderId}
+  ` as OrderItemRow[];
 
   return (
     <div className="min-h-screen bg-pink-50/30">
@@ -102,7 +103,7 @@ export default async function OrderConfirmationPage({
                   <span className="text-gray-400">x{item.quantity}</span>
                 </span>
                 <span className="text-gray-800 font-medium">
-                  ${(item.priceAtPurchase * item.quantity).toFixed(2)}
+                  ${(Number(item.priceAtPurchase) * item.quantity).toFixed(2)}
                 </span>
               </div>
             ))}
@@ -113,7 +114,7 @@ export default async function OrderConfirmationPage({
           <div className="flex justify-between">
             <span className="font-bold text-gray-800">Total</span>
             <span className="text-lg font-bold text-rose-400">
-              ${order.totalAmount.toFixed(2)}
+              ${Number(order.totalAmount).toFixed(2)}
             </span>
           </div>
         </div>

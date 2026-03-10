@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import db from "@/lib/db";
+import sql from "@/lib/db";
 import { getSession } from "@/lib/auth";
 
 export async function GET() {
@@ -9,14 +9,12 @@ export async function GET() {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const items = db
-      .prepare(
-        `SELECT ci.id, ci.productId, ci.quantity, p.name, p.price, p.imageUrl, p.slug
-         FROM cart_items ci
-         JOIN products p ON ci.productId = p.id
-         WHERE ci.userId = ?`
-      )
-      .all(session.userId);
+    const items = await sql`
+      SELECT ci.id, ci."productId", ci.quantity, p.name, p.price, p."imageUrl", p.slug
+      FROM cart_items ci
+      JOIN products p ON ci."productId" = p.id
+      WHERE ci."userId" = ${session.userId}
+    `;
 
     return NextResponse.json(items);
   } catch (error) {
@@ -46,11 +44,9 @@ export async function POST(request: Request) {
     }
 
     // Validate product exists
-    const product = db
-      .prepare("SELECT id FROM products WHERE id = ?")
-      .get(productId);
+    const product = await sql`SELECT id FROM products WHERE id = ${productId}`;
 
-    if (!product) {
+    if (product.length === 0) {
       return NextResponse.json(
         { error: "Product not found" },
         { status: 400 }
@@ -58,20 +54,20 @@ export async function POST(request: Request) {
     }
 
     // Check if already in cart
-    const existing = db
-      .prepare(
-        "SELECT id FROM cart_items WHERE userId = ? AND productId = ?"
-      )
-      .get(session.userId, productId) as { id: number } | undefined;
+    const existing = await sql`
+      SELECT id FROM cart_items WHERE "userId" = ${session.userId} AND "productId" = ${productId}
+    `;
 
-    if (existing) {
-      db.prepare(
-        "UPDATE cart_items SET quantity = quantity + ? WHERE userId = ? AND productId = ?"
-      ).run(quantity, session.userId, productId);
+    if (existing.length > 0) {
+      await sql`
+        UPDATE cart_items SET quantity = quantity + ${quantity}
+        WHERE "userId" = ${session.userId} AND "productId" = ${productId}
+      `;
     } else {
-      db.prepare(
-        "INSERT INTO cart_items (userId, productId, quantity) VALUES (?, ?, ?)"
-      ).run(session.userId, productId, quantity);
+      await sql`
+        INSERT INTO cart_items ("userId", "productId", quantity)
+        VALUES (${session.userId}, ${productId}, ${quantity})
+      `;
     }
 
     return NextResponse.json({ success: true });

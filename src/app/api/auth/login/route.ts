@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
-import db from "@/lib/db";
+import sql from "@/lib/db";
 import { signToken } from "@/lib/auth";
 
 interface UserRow {
@@ -23,9 +23,10 @@ export async function POST(request: Request) {
     }
 
     // Find user by email
-    const user = db
-      .prepare("SELECT id, email, passwordHash, name FROM users WHERE email = ?")
-      .get(email) as UserRow | undefined;
+    const rows = await sql`
+      SELECT id, email, "passwordHash", name FROM users WHERE email = ${email}
+    `;
+    const user = rows[0] as UserRow | undefined;
 
     if (!user || !bcrypt.compareSync(password, user.passwordHash)) {
       return NextResponse.json(

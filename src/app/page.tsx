@@ -1,5 +1,7 @@
+export const dynamic = "force-dynamic";
+
 import Link from "next/link";
-import db from "@/lib/db";
+import sql from "@/lib/db";
 import type { Product } from "@/types/product";
 import HeroBanner from "@/components/HeroBanner";
 import ProductCard from "@/components/ProductCard";
@@ -11,14 +13,10 @@ const categoryMeta: Record<string, { name: string; color: string }> = {
   face: { name: "Face", color: "orange" },
 };
 
-export default function Home() {
-  const featuredProducts = db
-    .prepare("SELECT * FROM products ORDER BY RANDOM() LIMIT 8")
-    .all() as Product[];
+export default async function Home() {
+  const featuredProducts = await sql`SELECT * FROM products ORDER BY RANDOM() LIMIT 8` as Product[];
 
-  const categoryCounts = db
-    .prepare("SELECT category, COUNT(*) as count FROM products GROUP BY category")
-    .all() as { category: string; count: number }[];
+  const categoryCounts = await sql`SELECT category, COUNT(*) as count FROM products GROUP BY category` as { category: string; count: number }[];
 
   return (
     <div>
@@ -49,7 +47,7 @@ export default function Home() {
                   name={meta.name}
                   slug={category}
                   color={meta.color}
-                  productCount={count}
+                  productCount={Number(count)}
                 />
               );
             })}

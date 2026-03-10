@@ -1,6 +1,8 @@
+export const dynamic = "force-dynamic";
+
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import db from "@/lib/db";
+import sql from "@/lib/db";
 import type { Product } from "@/types/product";
 import type { Metadata } from "next";
 import ProductDetailActions from "@/components/ProductDetailActions";
@@ -11,9 +13,8 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const product = db
-    .prepare("SELECT * FROM products WHERE slug = ?")
-    .get(slug) as Product | undefined;
+  const rows = await sql`SELECT * FROM products WHERE slug = ${slug}` as Product[];
+  const product = rows[0];
 
   if (!product) {
     return { title: "Product Not Found | GlamCart" };
@@ -27,20 +28,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ProductDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  const product = db
-    .prepare("SELECT * FROM products WHERE slug = ?")
-    .get(slug) as Product | undefined;
+  const rows = await sql`SELECT * FROM products WHERE slug = ${slug}` as Product[];
+  const product = rows[0];
 
   if (!product) {
     notFound();
   }
 
   // Get related products from same category
-  const related = db
-    .prepare(
-      "SELECT * FROM products WHERE category = ? AND id != ? ORDER BY RANDOM() LIMIT 4"
-    )
-    .all(product.category, product.id) as Product[];
+  const related = await sql`
+    SELECT * FROM products WHERE category = ${product.category} AND id != ${product.id} ORDER BY RANDOM() LIMIT 4
+  ` as Product[];
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
@@ -79,7 +77,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
           </div>
 
           <p className="text-3xl font-bold text-gray-900 mb-6">
-            ${product.price.toFixed(2)}
+            ${Number(product.price).toFixed(2)}
           </p>
 
           <p className="text-gray-500 leading-relaxed mb-8">
@@ -135,7 +133,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                   </div>
                   <p className="text-xs text-rose-400 font-medium">{p.brand}</p>
                   <p className="text-sm text-gray-900 font-medium line-clamp-1">{p.name}</p>
-                  <p className="text-sm font-semibold text-gray-900 mt-0.5">${p.price.toFixed(2)}</p>
+                  <p className="text-sm font-semibold text-gray-900 mt-0.5">${Number(p.price).toFixed(2)}</p>
                 </Link>
               </div>
             ))}

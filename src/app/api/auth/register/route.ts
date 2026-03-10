@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
-import db from "@/lib/db";
+import sql from "@/lib/db";
 import { signToken } from "@/lib/auth";
 
 export async function POST(request: Request) {
@@ -16,11 +16,9 @@ export async function POST(request: Request) {
     }
 
     // Check if email already exists
-    const existing = db
-      .prepare("SELECT id FROM users WHERE email = ?")
-      .get(email);
+    const existing = await sql`SELECT id FROM users WHERE email = ${email}`;
 
-    if (existing) {
+    if (existing.length > 0) {
       return NextResponse.json(
         { error: "Email already registered" },
         { status: 409 }
@@ -29,13 +27,15 @@ export async function POST(request: Request) {
 
     // Hash password and insert user
     const passwordHash = bcrypt.hashSync(password, 10);
-    const result = db
-      .prepare("INSERT INTO users (email, passwordHash, name) VALUES (?, ?, ?)")
-      .run(email, passwordHash, name);
+    const result = await sql`
+      INSERT INTO users (email, "passwordHash", name)
+      VALUES (${email}, ${passwordHash}, ${name})
+      RETURNING id
+    `;
 
     // Auto-login: create session token
     const token = await signToken({
-      userId: result.lastInsertRowid as number,
+      userId: result[0].id as number,
       email,
       name,
     });

@@ -1,6 +1,8 @@
+export const dynamic = "force-dynamic";
+
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
-import db from "@/lib/db";
+import sql from "@/lib/db";
 import CartPageClient from "./CartPageClient";
 
 export const metadata = {
@@ -23,14 +25,12 @@ export default async function CartPage() {
     redirect("/login");
   }
 
-  const items = db
-    .prepare(
-      `SELECT ci.id, ci.productId, ci.quantity, p.name, p.price, p.imageUrl, p.slug
-       FROM cart_items ci
-       JOIN products p ON ci.productId = p.id
-       WHERE ci.userId = ?`
-    )
-    .all(session.userId) as CartItemRow[];
+  const items = await sql`
+    SELECT ci.id, ci."productId", ci.quantity, p.name, p.price, p."imageUrl", p.slug
+    FROM cart_items ci
+    JOIN products p ON ci."productId" = p.id
+    WHERE ci."userId" = ${session.userId}
+  ` as CartItemRow[];
 
   return <CartPageClient items={items} />;
 }

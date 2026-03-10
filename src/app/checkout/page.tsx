@@ -1,8 +1,8 @@
+export const dynamic = "force-dynamic";
+
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
-import db from "@/lib/db";
-// CheckoutClient handles: shippingName, shippingAddress, shippingCity, shippingZip form fields
-// and redirects to /order-confirmation/[id] on success
+import sql from "@/lib/db";
 import CheckoutClient from "./CheckoutClient";
 
 export const metadata = {
@@ -25,14 +25,12 @@ export default async function CheckoutPage() {
     redirect("/login");
   }
 
-  const items = db
-    .prepare(
-      `SELECT ci.id, ci.productId, ci.quantity, p.name, p.price, p.imageUrl, p.slug
-       FROM cart_items ci
-       JOIN products p ON ci.productId = p.id
-       WHERE ci.userId = ?`
-    )
-    .all(session.userId) as CartItemRow[];
+  const items = await sql`
+    SELECT ci.id, ci."productId", ci.quantity, p.name, p.price, p."imageUrl", p.slug
+    FROM cart_items ci
+    JOIN products p ON ci."productId" = p.id
+    WHERE ci."userId" = ${session.userId}
+  ` as CartItemRow[];
 
   if (items.length === 0) {
     redirect("/cart");

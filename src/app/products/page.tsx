@@ -1,5 +1,8 @@
+export const dynamic = "force-dynamic";
+
 import { Suspense } from "react";
-import db from "@/lib/db";
+import sql from "@/lib/db";
+import { query } from "@/lib/db";
 import type { Product } from "@/types/product";
 import ProductCard from "@/components/ProductCard";
 import ProductFilters from "@/components/ProductFilters";
@@ -23,36 +26,38 @@ export default async function ProductsPage({
   }>;
 }) {
   const params = await searchParams;
-  const query = params.q?.trim() || "";
+  const q = params.q?.trim() || "";
   const category = params.category || "";
   const brand = params.brand || "";
   const minPrice = params.minPrice ? Number(params.minPrice) : 0;
   const maxPrice = params.maxPrice ? Number(params.maxPrice) : 999;
   const sort = params.sort || "";
 
-  // Build dynamic query
+  // Build dynamic query with numbered params
   const conditions: string[] = [];
   const values: (string | number)[] = [];
+  let paramIndex = 1;
 
-  if (query) {
-    conditions.push("(name LIKE ? OR brand LIKE ? OR description LIKE ?)");
-    const pattern = "%" + query + "%";
+  if (q) {
+    conditions.push(`(name ILIKE $${paramIndex} OR brand ILIKE $${paramIndex + 1} OR description ILIKE $${paramIndex + 2})`);
+    const pattern = "%" + q + "%";
     values.push(pattern, pattern, pattern);
+    paramIndex += 3;
   }
   if (category) {
-    conditions.push("category = ?");
+    conditions.push(`category = $${paramIndex++}`);
     values.push(category);
   }
   if (brand) {
-    conditions.push("brand = ?");
+    conditions.push(`brand = $${paramIndex++}`);
     values.push(brand);
   }
   if (minPrice > 0) {
-    conditions.push("price >= ?");
+    conditions.push(`price >= $${paramIndex++}`);
     values.push(minPrice);
   }
   if (maxPrice < 999) {
-    conditions.push("price <= ?");
+    conditions.push(`price <= $${paramIndex++}`);
     values.push(maxPrice);
   }
 
@@ -64,34 +69,30 @@ export default async function ProductsPage({
     case "price-desc": orderClause = "ORDER BY price DESC"; break;
     case "name-asc": orderClause = "ORDER BY name ASC"; break;
     case "name-desc": orderClause = "ORDER BY name DESC"; break;
-    case "newest": orderClause = "ORDER BY createdAt DESC"; break;
+    case "newest": orderClause = 'ORDER BY "createdAt" DESC'; break;
   }
 
-  const products = db
-    .prepare(`SELECT * FROM products ${whereClause} ${orderClause}`)
-    .all(...values) as Product[];
+  const products = await query<Product>(
+    `SELECT * FROM products ${whereClause} ${orderClause}`,
+    values
+  );
 
   // Get filter options
-  const allBrands = db
-    .prepare("SELECT DISTINCT brand FROM products ORDER BY brand")
-    .all() as { brand: string }[];
-  const allCategories = db
-    .prepare("SELECT DISTINCT category FROM products ORDER BY category")
-    .all() as { category: string }[];
-  const priceStats = db
-    .prepare("SELECT MIN(price) as min, MAX(price) as max FROM products")
-    .get() as { min: number; max: number };
+  const allBrands = await sql`SELECT DISTINCT brand FROM products ORDER BY brand` as { brand: string }[];
+  const allCategories = await sql`SELECT DISTINCT category FROM products ORDER BY category` as { category: string }[];
+  const priceStatsRows = await sql`SELECT MIN(price) as min, MAX(price) as max FROM products` as { min: number; max: number }[];
+  const priceStats = priceStatsRows[0];
 
-  const hasFilters = query || category || brand || minPrice > 0 || maxPrice < 999;
+  const hasFilters = q || category || brand || minPrice > 0 || maxPrice < 999;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
       {/* Header */}
       <div className="mb-8">
-        {query ? (
+        {q ? (
           <>
             <h1 className="text-2xl font-bold text-gray-900">
-              Results for &ldquo;{query}&rdquo;
+              Results for &ldquo;{q}&rdquo;
             </h1>
             <p className="text-sm text-gray-500 mt-1">
               {products.length} product{products.length !== 1 ? "s" : ""} found
@@ -128,8 +129,8 @@ export default async function ProductsPage({
               <ProductFilters
                 brands={allBrands.map((b) => b.brand)}
                 categories={allCategories.map((c) => c.category)}
-                minPrice={Math.floor(priceStats.min)}
-                maxPrice={Math.ceil(priceStats.max)}
+                minPrice={Math.floor(Number(priceStats.min))}
+                maxPrice={Math.ceil(Number(priceStats.max))}
               />
             </Suspense>
           </div>

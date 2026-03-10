@@ -1,4 +1,7 @@
-import db from "./db";
+import { neon } from "@neondatabase/serverless";
+import "dotenv/config";
+
+const sql = neon(process.env.DATABASE_URL!);
 
 interface SeedProduct {
   name: string;
@@ -239,33 +242,35 @@ const products: SeedProduct[] = [
   },
 ];
 
-// Clear existing products
-db.prepare("DELETE FROM products").run();
+async function seed() {
+  console.log("Seeding GlamCart database...\n");
 
-// Insert products
-const insert = db.prepare(
-  `INSERT INTO products (name, slug, description, price, category, subcategory, brand, imageUrl)
-   VALUES (@name, @slug, @description, @price, @category, @subcategory, @brand, @imageUrl)`
-);
+  // Clear existing data (respect FK order)
+  await sql`DELETE FROM order_items`;
+  await sql`DELETE FROM orders`;
+  await sql`DELETE FROM cart_items`;
+  await sql`DELETE FROM products`;
 
-const insertAll = db.transaction((items: SeedProduct[]) => {
-  for (const item of items) {
-    insert.run(item);
+  // Insert products
+  for (const item of products) {
+    await sql`
+      INSERT INTO products (name, slug, description, price, category, subcategory, brand, "imageUrl")
+      VALUES (${item.name}, ${item.slug}, ${item.description}, ${item.price}, ${item.category}, ${item.subcategory}, ${item.brand}, ${item.imageUrl})
+    `;
     console.log(`  Inserted: ${item.name} (${item.brand}) - $${item.price}`);
   }
-});
 
-console.log("Seeding GlamCart database...\n");
-insertAll(products);
+  const count = await sql`SELECT COUNT(*) as count FROM products`;
+  console.log(`\nDone! ${count[0].count} products inserted.`);
 
-const count = db.prepare("SELECT COUNT(*) as count FROM products").get() as { count: number };
-console.log(`\nDone! ${count.count} products inserted.`);
+  const categories = await sql`
+    SELECT category, COUNT(*) as count FROM products GROUP BY category
+  `;
 
-const categories = db.prepare(
-  "SELECT category, COUNT(*) as count FROM products GROUP BY category"
-).all() as { category: string; count: number }[];
-
-console.log("\nCategory breakdown:");
-for (const cat of categories) {
-  console.log(`  ${cat.category}: ${cat.count} products`);
+  console.log("\nCategory breakdown:");
+  for (const cat of categories) {
+    console.log(`  ${cat.category}: ${cat.count} products`);
+  }
 }
+
+seed().catch(console.error);

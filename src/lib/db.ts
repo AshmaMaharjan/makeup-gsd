@@ -1,30 +1,18 @@
-import Database from "better-sqlite3";
-import path from "path";
-import fs from "fs";
+import { neon, NeonQueryFunction } from "@neondatabase/serverless";
 
-const DB_PATH = path.join(process.cwd(), "glamcart.db");
-const SCHEMA_PATH = path.join(process.cwd(), "src", "lib", "schema.sql");
+// During build, DATABASE_URL may not be set. Provide a dummy to avoid crash.
+// All DB pages use force-dynamic so they won't actually query at build time.
+const connectionString = process.env.DATABASE_URL || "postgresql://dummy:dummy@localhost/dummy";
 
-let _db: Database.Database | null = null;
+const sql: NeonQueryFunction<false, false> = neon(connectionString);
 
-function getDatabase(): Database.Database {
-  if (_db) return _db;
+export default sql;
 
-  _db = new Database(DB_PATH);
-
-  // Enable WAL mode for better concurrency
-  _db.pragma("journal_mode = WAL");
-
-  // Enable foreign keys
-  _db.pragma("foreign_keys = ON");
-
-  // Read and execute schema on first connection
-  const schema = fs.readFileSync(SCHEMA_PATH, "utf-8");
-  _db.exec(schema);
-
-  return _db;
+// Helper for dynamic queries with positional parameters ($1, $2, etc.)
+export async function query<T = Record<string, unknown>>(
+  text: string,
+  params: unknown[] = []
+): Promise<T[]> {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  return (sql as any)(text, params) as Promise<T[]>;
 }
-
-const db = getDatabase();
-
-export default db;
