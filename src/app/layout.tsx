@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import { Suspense } from "react";
 import SearchBar from "@/components/SearchBar";
+import UserMenu from "@/components/UserMenu";
+import { getSession } from "@/lib/auth";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -21,11 +23,13 @@ export const metadata: Metadata = {
     "Browse and shop premium makeup products. Explore curated collections of lip, eye, and face essentials.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const session = await getSession();
+
   return (
     <html lang="en">
       <body
@@ -56,6 +60,18 @@ export default function RootLayout({
               >
                 Cart
               </Link>
+              {session ? (
+                <UserMenu
+                  user={{ name: session.name, email: session.email }}
+                />
+              ) : (
+                <Link
+                  href="/login"
+                  className="text-rose-400 hover:text-rose-500 font-medium transition-colors"
+                >
+                  Log in
+                </Link>
+              )}
             </div>
           </div>
         </nav>
