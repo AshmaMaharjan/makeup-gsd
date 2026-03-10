@@ -25,8 +25,8 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **CART-02**: User can view cart with all items, quantities, and line totals
 - [ ] **CART-03**: User can update item quantities in the cart
 - [ ] **CART-04**: User can remove items from the cart
-- [ ] **CART-05**: User can proceed through mock checkout with a shipping form
-- [ ] **CART-06**: User sees an order confirmation page after mock checkout
+- [x] **CART-05**: User can proceed through mock checkout with a shipping form
+- [x] **CART-06**: User sees an order confirmation page after mock checkout
 
 ## v2 Requirements
 
@@ -80,8 +80,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CART-02 | Phase 4 | Pending |
 | CART-03 | Phase 4 | Pending |
 | CART-04 | Phase 4 | Pending |
-| CART-05 | Phase 4 | Pending |
-| CART-06 | Phase 4 | Pending |
+| CART-05 | Phase 4 | Complete |
+| CART-06 | Phase 4 | Complete |
 
 **Coverage:**
 - v1 requirements: 12 total

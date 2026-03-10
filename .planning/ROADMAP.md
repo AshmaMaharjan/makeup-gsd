@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Foundation** - Project scaffold, database, schema, and seed data
 - [x] **Phase 2: Product Browsing** - Product listing, detail pages, and search (completed 2026-03-10)
 - [x] **Phase 3: Authentication** - User registration, login, and session management (completed 2026-03-10)
-- [ ] **Phase 4: Cart and Checkout** - Shopping cart, mock checkout, and order confirmation
+- [x] **Phase 4: Cart and Checkout** - Shopping cart, mock checkout, and order confirmation (completed 2026-03-10)
 
 ## Phase Details
 
@@ -73,7 +73,7 @@ Plans:
   3. User can change item quantities and remove items from the cart
   4. User can proceed to checkout, fill in a shipping form, and submit the order
   5. User sees an order confirmation page with order details after completing checkout
-**Plans:** 3 plans
+**Plans:** 3/3 plans complete
 
 Plans:
 - [ ] 04-01-PLAN.md — Cart API routes and Add to Cart button activation
@@ -90,4 +90,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | 1. Foundation | 2/2 | Complete | 2026-03-10 |
 | 2. Product Browsing | 2/2 | Complete   | 2026-03-10 |
 | 3. Authentication | 2/2 | Complete   | 2026-03-10 |
-| 4. Cart and Checkout | 0/3 | Not started | - |
+| 4. Cart and Checkout | 3/3 | Complete   | 2026-03-10 |
