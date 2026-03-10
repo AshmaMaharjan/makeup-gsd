@@ -3,6 +3,7 @@ import Link from "next/link";
 import db from "@/lib/db";
 import type { Product } from "@/types/product";
 import type { Metadata } from "next";
+import ProductDetailActions from "@/components/ProductDetailActions";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -77,20 +78,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
             {product.description}
           </p>
 
-          <div className="mt-8 flex items-center gap-4">
-            <div className="flex items-center border border-pink-200 rounded-lg overflow-hidden">
-              <span className="px-4 py-3 text-gray-600 bg-pink-50 font-medium cursor-not-allowed opacity-60">
-                1
-              </span>
-            </div>
-            <button
-              disabled
-              title="Coming soon"
-              className="bg-rose-400 hover:bg-rose-500 text-white px-8 py-3 rounded-lg font-medium cursor-not-allowed opacity-60"
-            >
-              Add to Cart
-            </button>
-          </div>
+          <ProductDetailActions productId={product.id} />
         </div>
       </div>
     </div>

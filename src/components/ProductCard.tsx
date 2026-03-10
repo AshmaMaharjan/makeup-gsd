@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import type { Product } from "@/types/product";
+import AddToCartButton from "@/components/AddToCartButton";
 
 interface ProductCardProps {
   product: Product;
@@ -25,13 +28,10 @@ export default function ProductCard({ product }: ProductCardProps) {
         </div>
       </Link>
       <div className="px-4 pb-4 mt-auto">
-        <button
-          disabled
-          title="Coming soon"
-          className="w-full bg-rose-400 hover:bg-rose-500 text-white text-sm px-4 py-2 rounded-lg font-medium cursor-not-allowed opacity-60"
-        >
-          Add to Cart
-        </button>
+        <AddToCartButton
+          productId={product.id}
+          className="w-full text-sm px-4 py-2"
+        />
       </div>
     </div>
   );
