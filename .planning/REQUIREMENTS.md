@@ -1,0 +1,93 @@
+# Requirements: GlamCart
+
+**Defined:** 2026-03-10
+**Core Value:** Users can browse and discover makeup products easily, add them to a cart, and experience a complete (simulated) shopping flow.
+
+## v1 Requirements
+
+Requirements for initial release. Each maps to roadmap phases.
+
+### Products
+
+- [ ] **PROD-01**: User can view a grid listing of all makeup products with image, name, and price
+- [ ] **PROD-02**: User can view a product detail page with full info (image, name, description, price)
+- [ ] **PROD-03**: User can search products by name and see matching results
+
+### Authentication
+
+- [ ] **AUTH-01**: User can register with email and password
+- [ ] **AUTH-02**: User can log in and stay logged in across page navigations
+- [ ] **AUTH-03**: User can log out from any page
+
+### Cart & Checkout
+
+- [ ] **CART-01**: User can add a product to the shopping cart
+- [ ] **CART-02**: User can view cart with all items, quantities, and line totals
+- [ ] **CART-03**: User can update item quantities in the cart
+- [ ] **CART-04**: User can remove items from the cart
+- [ ] **CART-05**: User can proceed through mock checkout with a shipping form
+- [ ] **CART-06**: User sees an order confirmation page after mock checkout
+
+## v2 Requirements
+
+Deferred to future release. Tracked but not in current roadmap.
+
+### Browsing Enhancements
+
+- **BROWSE-01**: User can browse products by category (lips, eyes, face, nails)
+- **BROWSE-02**: User can filter products by price range and brand
+- **BROWSE-03**: User can sort products (price low-high, name A-Z, newest)
+- **BROWSE-04**: User sees color/shade swatches on product cards
+
+### UX Polish
+
+- **UX-01**: User sees toast notifications for cart actions
+- **UX-02**: User sees cart item count badge on navigation
+- **UX-03**: Responsive/mobile-friendly layout
+- **UX-04**: Loading skeletons and error states
+
+### Post-Purchase
+
+- **POST-01**: User can view order history
+- **POST-02**: User can save products to a wishlist
+
+## Out of Scope
+
+| Feature | Reason |
+|---------|--------|
+| Real payment processing | Mock checkout only — avoids PCI compliance |
+| OAuth / social login | Simple local auth keeps it beginner-friendly |
+| Admin panel / CMS | Products managed via seed script |
+| Email notifications | No email service needed |
+| AR / virtual try-on | Far beyond project scope |
+| Real inventory tracking | All products always "in stock" |
+| Multi-currency / i18n | Single currency (USD), English only |
+| User reviews and ratings | Requires moderation, out of scope |
+
+## Traceability
+
+Which phases cover which requirements. Updated during roadmap creation.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| PROD-01 | — | Pending |
+| PROD-02 | — | Pending |
+| PROD-03 | — | Pending |
+| AUTH-01 | — | Pending |
+| AUTH-02 | — | Pending |
+| AUTH-03 | — | Pending |
+| CART-01 | — | Pending |
+| CART-02 | — | Pending |
+| CART-03 | — | Pending |
+| CART-04 | — | Pending |
+| CART-05 | — | Pending |
+| CART-06 | — | Pending |
+
+**Coverage:**
+- v1 requirements: 12 total
+- Mapped to phases: 0
+- Unmapped: 12 ⚠️
+
+---
+*Requirements defined: 2026-03-10*
+*Last updated: 2026-03-10 after initial definition*
