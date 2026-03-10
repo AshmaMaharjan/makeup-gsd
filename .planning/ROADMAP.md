@@ -28,10 +28,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. SQLite database exists with products, users, cart_items, orders, and order_items tables
   3. Seed script populates 20+ realistic makeup products with images, names, descriptions, and prices
   4. Database queries work from Server Components (direct import, no API hop)
-**Plans**: TBD
+**Plans:** 2 plans
 
 Plans:
-- [ ] 01-01: TBD
+- [ ] 01-01-PLAN.md — Project scaffold, database schema, types, and seed data
+- [ ] 01-02-PLAN.md — Home page with hero banner, featured products, and category cards
 
 ### Phase 2: Product Browsing
 **Goal**: Users can discover and explore the full makeup product catalog
@@ -82,7 +83,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/? | Not started | - |
+| 1. Foundation | 0/2 | Planning complete | - |
 | 2. Product Browsing | 0/? | Not started | - |
 | 3. Authentication | 0/? | Not started | - |
 | 4. Cart and Checkout | 0/? | Not started | - |
