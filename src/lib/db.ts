@@ -13,6 +13,5 @@ export async function query<T = Record<string, unknown>>(
   text: string,
   params: unknown[] = []
 ): Promise<T[]> {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  return (sql as any)(text, params) as Promise<T[]>;
+  return sql.query(text, params) as Promise<T[]>;
 }
