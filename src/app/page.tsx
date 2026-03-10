@@ -1,3 +1,4 @@
+import Link from "next/link";
 import db from "@/lib/db";
 import type { Product } from "@/types/product";
 import HeroBanner from "@/components/HeroBanner";
@@ -66,7 +67,7 @@ export default function Home() {
                 Our most popular picks this season
               </p>
             </div>
-            <a
+            <Link
               href="/products"
               className="text-sm font-medium text-rose-500 hover:text-rose-600 transition-colors hidden sm:flex items-center gap-1"
             >
@@ -74,7 +75,7 @@ export default function Home() {
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
-            </a>
+            </Link>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
             {featuredProducts.map((product) => (
