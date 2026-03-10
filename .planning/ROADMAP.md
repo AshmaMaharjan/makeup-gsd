@@ -31,7 +31,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans:** 2 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Project scaffold, database schema, types, and seed data
+- [x] 01-01-PLAN.md — Project scaffold, database schema, types, and seed data
 - [ ] 01-02-PLAN.md — Home page with hero banner, featured products, and category cards
 
 ### Phase 2: Product Browsing
@@ -83,7 +83,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/2 | Planning complete | - |
+| 1. Foundation | 1/2 | Executing | - |
 | 2. Product Browsing | 0/? | Not started | - |
 | 3. Authentication | 0/? | Not started | - |
 | 4. Cart and Checkout | 0/? | Not started | - |
