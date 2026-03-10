@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
+import { Suspense } from "react";
+import SearchBar from "@/components/SearchBar";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -34,12 +36,25 @@ export default function RootLayout({
             <Link href="/" className="text-xl font-bold text-rose-400">
               GlamCart
             </Link>
+            <Suspense
+              fallback={
+                <div className="bg-pink-50 border border-pink-200 rounded-lg w-full sm:w-64 h-[38px]" />
+              }
+            >
+              <SearchBar />
+            </Suspense>
             <div className="flex items-center gap-6">
               <Link
                 href="/products"
                 className="text-rose-300 hover:text-rose-400 font-medium transition-colors"
               >
                 Products
+              </Link>
+              <Link
+                href="/cart"
+                className="text-rose-300 hover:text-rose-400 font-medium transition-colors"
+              >
+                Cart
               </Link>
             </div>
           </div>
