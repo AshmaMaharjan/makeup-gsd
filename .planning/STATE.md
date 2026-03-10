@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: completed
-stopped_at: Phase 4 context gathered
-last_updated: "2026-03-10T15:15:14.278Z"
-last_activity: 2026-03-10 — Completed plan 03-02 (auth UI)
+status: in-progress
+stopped_at: Completed 04-01 (cart API and add-to-cart)
+last_updated: "2026-03-10T15:26:07.458Z"
+last_activity: 2026-03-10 — Completed plan 04-01 (cart API and add-to-cart)
 progress:
   total_phases: 4
   completed_phases: 3
-  total_plans: 6
-  completed_plans: 6
-  percent: 100
+  total_plans: 9
+  completed_plans: 7
+  percent: 78
 ---
 
 # Project State
@@ -21,23 +21,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-10)
 
 **Core value:** Users can browse and discover makeup products easily, add them to a cart, and experience a complete (simulated) shopping flow.
-**Current focus:** Phase 3 complete, ready for Phase 4: Cart and Checkout
+**Current focus:** Phase 4: Cart and Checkout — Plan 01 complete, continuing with Plan 02
 
 ## Current Position
 
-Phase: 3 of 4 (Authentication) - COMPLETE
-Plan: 2 of 2 in current phase (all done)
-Status: Phase 03 complete, ready for Phase 04
-Last activity: 2026-03-10 — Completed plan 03-02 (auth UI)
+Phase: 4 of 4 (Cart and Checkout) - IN PROGRESS
+Plan: 1 of 3 in current phase (04-01 complete)
+Status: Completed 04-01 (cart API and add-to-cart), ready for 04-02
+Last activity: 2026-03-10 — Completed plan 04-01 (cart API and add-to-cart)
 
-Progress: [██████████] 100%
+Progress: [████████░░] 78%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 6
-- Average duration: 5.3min
-- Total execution time: 0.53 hours
+- Total plans completed: 7
+- Average duration: 4.9min
+- Total execution time: 0.57 hours
 
 **By Phase:**
 
@@ -46,15 +46,17 @@ Progress: [██████████] 100%
 | 1. Foundation | 2/2 | 17min | 8.5min |
 | 2. Product Browsing | 2/2 | 6min | 3min |
 | 3. Authentication | 2/2 | 9min | 4.5min |
+| 4. Cart and Checkout | 1/3 | 2min | 2min |
 
 **Recent Trend:**
-- Last 5 plans: 9min, 3min, 3min, 5min, 4min
+- Last 5 plans: 3min, 3min, 5min, 4min, 2min
 - Trend: stable
 
 *Updated after each plan completion*
 | Phase 02 P02 | 3 | 1 tasks | 3 files |
 | Phase 03 P01 | 5min | 2 tasks | 6 files |
 | Phase 03 P02 | 4min | 3 tasks | 6 files |
+| Phase 04 P01 | 2min | 2 tasks | 6 files |
 
 ## Accumulated Context
 
@@ -82,6 +84,8 @@ Recent decisions affecting current work:
 - [03-02]: Client components for forms (use client) to handle state and fetch
 - [03-02]: Server component layout calls getSession for nav auth state
 - [03-02]: Pastel pink theme maintained: rose-400 accents, pink-50 backgrounds
+- [04-01]: Separate ProductDetailActions client component to keep product detail page as server component
+- [04-01]: window.location redirect on 401 instead of useRouter to keep AddToCartButton simple
 
 ### Pending Todos
 
@@ -94,6 +98,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-10T15:15:14.275Z
-Stopped at: Phase 4 context gathered
-Resume file: .planning/phases/04-cart-and-checkout/04-CONTEXT.md
+Last session: 2026-03-10T15:25:30Z
+Stopped at: Completed 04-01 (cart API and add-to-cart)
+Resume file: .planning/phases/04-cart-and-checkout/04-02-PLAN.md

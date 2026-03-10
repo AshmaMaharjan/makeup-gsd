@@ -21,7 +21,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Cart & Checkout
 
-- [ ] **CART-01**: User can add a product to the shopping cart
+- [x] **CART-01**: User can add a product to the shopping cart
 - [ ] **CART-02**: User can view cart with all items, quantities, and line totals
 - [ ] **CART-03**: User can update item quantities in the cart
 - [ ] **CART-04**: User can remove items from the cart
@@ -76,7 +76,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | AUTH-01 | Phase 3 | Complete |
 | AUTH-02 | Phase 3 | Complete |
 | AUTH-03 | Phase 3 | Complete |
-| CART-01 | Phase 4 | Pending |
+| CART-01 | Phase 4 | Complete |
 | CART-02 | Phase 4 | Pending |
 | CART-03 | Phase 4 | Pending |
 | CART-04 | Phase 4 | Pending |
