@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - Project scaffold, database, schema, and seed data
 - [x] **Phase 2: Product Browsing** - Product listing, detail pages, and search (completed 2026-03-10)
-- [ ] **Phase 3: Authentication** - User registration, login, and session management
+- [x] **Phase 3: Authentication** - User registration, login, and session management (completed 2026-03-10)
 - [ ] **Phase 4: Cart and Checkout** - Shopping cart, mock checkout, and order confirmation
 
 ## Phase Details
@@ -57,7 +57,7 @@ Plans:
   2. User can log in and remain logged in across page navigations and browser refreshes
   3. User can log out from any page and is redirected appropriately
   4. Protected routes (cart, checkout) redirect unauthenticated users to the login page
-**Plans:** 1/2 plans executed
+**Plans:** 2/2 plans complete
 
 Plans:
 - [ ] 03-01-PLAN.md — Auth backend: JWT helpers, register/login/logout API routes, middleware
@@ -87,5 +87,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete | 2026-03-10 |
 | 2. Product Browsing | 2/2 | Complete   | 2026-03-10 |
-| 3. Authentication | 1/2 | In Progress|  |
+| 3. Authentication | 2/2 | Complete   | 2026-03-10 |
 | 4. Cart and Checkout | 0/? | Not started | - |
