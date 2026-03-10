@@ -11,10 +11,6 @@ interface SeedProduct {
   imageUrl: string;
 }
 
-function slugify(name: string): string {
-  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-}
-
 const products: SeedProduct[] = [
   // LIPS (8 products)
   {
@@ -25,7 +21,7 @@ const products: SeedProduct[] = [
     category: "lips",
     subcategory: "lipstick",
     brand: "VelvetLux",
-    imageUrl: "https://placehold.co/400x400/E91E63/white?text=Velvet+Matte",
+    imageUrl: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=400&h=400&fit=crop",
   },
   {
     name: "Satin Kiss Lip Gloss",
@@ -35,7 +31,7 @@ const products: SeedProduct[] = [
     category: "lips",
     subcategory: "lip gloss",
     brand: "BloomBeauty",
-    imageUrl: "https://placehold.co/400x400/F06292/white?text=Satin+Kiss",
+    imageUrl: "https://images.unsplash.com/photo-1695634504014-494a9a07eaf0?w=400&h=400&fit=crop",
   },
   {
     name: "Perfect Line Lip Liner",
@@ -45,7 +41,7 @@ const products: SeedProduct[] = [
     category: "lips",
     subcategory: "lip liner",
     brand: "PetalSoft",
-    imageUrl: "https://placehold.co/400x400/EC407A/white?text=Perfect+Line",
+    imageUrl: "https://images.unsplash.com/photo-1619373159913-668d80399b63?w=400&h=400&fit=crop",
   },
   {
     name: "Bloom Rose Lipstick",
@@ -55,7 +51,7 @@ const products: SeedProduct[] = [
     category: "lips",
     subcategory: "lipstick",
     brand: "BloomBeauty",
-    imageUrl: "https://placehold.co/400x400/D81B60/white?text=Bloom+Rose",
+    imageUrl: "https://images.unsplash.com/photo-1612218798572-dfb779591d56?w=400&h=400&fit=crop",
   },
   {
     name: "Crystal Plump Gloss",
@@ -65,7 +61,7 @@ const products: SeedProduct[] = [
     category: "lips",
     subcategory: "lip gloss",
     brand: "GlamGlow",
-    imageUrl: "https://placehold.co/400x400/F48FB1/white?text=Crystal+Plump",
+    imageUrl: "https://images.unsplash.com/photo-1695634504291-d39c8dc8b9e6?w=400&h=400&fit=crop",
   },
   {
     name: "Luxe Cream Lipstick",
@@ -75,7 +71,7 @@ const products: SeedProduct[] = [
     category: "lips",
     subcategory: "lipstick",
     brand: "LuxeFinish",
-    imageUrl: "https://placehold.co/400x400/C2185B/white?text=Luxe+Cream",
+    imageUrl: "https://images.unsplash.com/photo-1606158436222-1896b18c5d25?w=400&h=400&fit=crop",
   },
   {
     name: "Nude Bliss Lip Liner",
@@ -85,7 +81,7 @@ const products: SeedProduct[] = [
     category: "lips",
     subcategory: "lip liner",
     brand: "PetalSoft",
-    imageUrl: "https://placehold.co/400x400/AD1457/white?text=Nude+Bliss",
+    imageUrl: "https://images.unsplash.com/photo-1616592079624-575de673daff?w=400&h=400&fit=crop",
   },
   {
     name: "Berry Burst Lip Tint",
@@ -95,7 +91,7 @@ const products: SeedProduct[] = [
     category: "lips",
     subcategory: "lip gloss",
     brand: "BloomBeauty",
-    imageUrl: "https://placehold.co/400x400/E91E63/white?text=Berry+Burst",
+    imageUrl: "https://images.unsplash.com/photo-1695634504082-ac030c2612f7?w=400&h=400&fit=crop",
   },
 
   // EYES (7 products)
@@ -107,7 +103,7 @@ const products: SeedProduct[] = [
     category: "eyes",
     subcategory: "eyeshadow palette",
     brand: "GlamGlow",
-    imageUrl: "https://placehold.co/400x400/7B1FA2/white?text=Smoky+Nights",
+    imageUrl: "https://images.unsplash.com/photo-1583012279653-1575246476c0?w=400&h=400&fit=crop",
   },
   {
     name: "Precision Gel Eyeliner",
@@ -117,7 +113,7 @@ const products: SeedProduct[] = [
     category: "eyes",
     subcategory: "eyeliner",
     brand: "LuxeFinish",
-    imageUrl: "https://placehold.co/400x400/6A1B9A/white?text=Precision+Gel",
+    imageUrl: "https://images.unsplash.com/photo-1615049657550-334347486f23?w=400&h=400&fit=crop",
   },
   {
     name: "Volume Max Mascara",
@@ -127,7 +123,7 @@ const products: SeedProduct[] = [
     category: "eyes",
     subcategory: "mascara",
     brand: "VelvetLux",
-    imageUrl: "https://placehold.co/400x400/8E24AA/white?text=Volume+Max",
+    imageUrl: "https://images.unsplash.com/photo-1631237535242-b6ef156c91b3?w=400&h=400&fit=crop",
   },
   {
     name: "Petal Shimmer Palette",
@@ -137,7 +133,7 @@ const products: SeedProduct[] = [
     category: "eyes",
     subcategory: "eyeshadow palette",
     brand: "PetalSoft",
-    imageUrl: "https://placehold.co/400x400/9C27B0/white?text=Petal+Shimmer",
+    imageUrl: "https://images.unsplash.com/photo-1594903696739-2551e8c2d0f1?w=400&h=400&fit=crop",
   },
   {
     name: "Cat Eye Liquid Liner",
@@ -147,7 +143,7 @@ const products: SeedProduct[] = [
     category: "eyes",
     subcategory: "eyeliner",
     brand: "GlamGlow",
-    imageUrl: "https://placehold.co/400x400/4A148C/white?text=Cat+Eye",
+    imageUrl: "https://images.unsplash.com/photo-1604225580396-961d344f222c?w=400&h=400&fit=crop",
   },
   {
     name: "Lash Drama Mascara",
@@ -157,7 +153,7 @@ const products: SeedProduct[] = [
     category: "eyes",
     subcategory: "mascara",
     brand: "BloomBeauty",
-    imageUrl: "https://placehold.co/400x400/7C4DFF/white?text=Lash+Drama",
+    imageUrl: "https://images.unsplash.com/photo-1631237534292-e3028161e6d1?w=400&h=400&fit=crop",
   },
   {
     name: "Sunset Glow Palette",
@@ -167,7 +163,7 @@ const products: SeedProduct[] = [
     category: "eyes",
     subcategory: "eyeshadow palette",
     brand: "LuxeFinish",
-    imageUrl: "https://placehold.co/400x400/6200EA/white?text=Sunset+Glow",
+    imageUrl: "https://images.unsplash.com/photo-1625094640367-05f84293fe42?w=400&h=400&fit=crop",
   },
 
   // FACE (7 products)
@@ -179,7 +175,7 @@ const products: SeedProduct[] = [
     category: "face",
     subcategory: "foundation",
     brand: "VelvetLux",
-    imageUrl: "https://placehold.co/400x400/FF7043/white?text=Flawless+Silk",
+    imageUrl: "https://images.unsplash.com/photo-1643185450492-6ba77dea00f6?w=400&h=400&fit=crop",
   },
   {
     name: "Bright Eyes Concealer",
@@ -189,7 +185,7 @@ const products: SeedProduct[] = [
     category: "face",
     subcategory: "concealer",
     brand: "PetalSoft",
-    imageUrl: "https://placehold.co/400x400/FF8A65/white?text=Bright+Eyes",
+    imageUrl: "https://images.unsplash.com/photo-1616703386292-a1e346b976d7?w=400&h=400&fit=crop",
   },
   {
     name: "Rose Petal Blush",
@@ -199,7 +195,7 @@ const products: SeedProduct[] = [
     category: "face",
     subcategory: "blush",
     brand: "BloomBeauty",
-    imageUrl: "https://placehold.co/400x400/FFAB91/white?text=Rose+Petal",
+    imageUrl: "https://images.unsplash.com/photo-1596704017254-9b121068fb31?w=400&h=400&fit=crop",
   },
   {
     name: "Sun-Kissed Bronzer",
@@ -209,7 +205,7 @@ const products: SeedProduct[] = [
     category: "face",
     subcategory: "bronzer",
     brand: "GlamGlow",
-    imageUrl: "https://placehold.co/400x400/FF5722/white?text=Sun+Kissed",
+    imageUrl: "https://images.unsplash.com/photo-1605474082506-21d31d9d95e8?w=400&h=400&fit=crop",
   },
   {
     name: "Glass Skin Primer",
@@ -219,7 +215,7 @@ const products: SeedProduct[] = [
     category: "face",
     subcategory: "primer",
     brand: "LuxeFinish",
-    imageUrl: "https://placehold.co/400x400/FFCCBC/333?text=Glass+Skin",
+    imageUrl: "https://images.unsplash.com/photo-1623882150544-6e55b195a115?w=400&h=400&fit=crop",
   },
   {
     name: "Matte Perfection Foundation",
@@ -229,7 +225,7 @@ const products: SeedProduct[] = [
     category: "face",
     subcategory: "foundation",
     brand: "GlamGlow",
-    imageUrl: "https://placehold.co/400x400/FF7043/white?text=Matte+Perfect",
+    imageUrl: "https://images.unsplash.com/photo-1612817289860-7e7f8f84d759?w=400&h=400&fit=crop",
   },
   {
     name: "Dewy Glow Highlighter",
@@ -239,7 +235,7 @@ const products: SeedProduct[] = [
     category: "face",
     subcategory: "highlighter",
     brand: "VelvetLux",
-    imageUrl: "https://placehold.co/400x400/FFAB91/white?text=Dewy+Glow",
+    imageUrl: "https://images.unsplash.com/photo-1575618898071-e4d15edad418?w=400&h=400&fit=crop",
   },
 ];
 
@@ -265,7 +261,6 @@ insertAll(products);
 const count = db.prepare("SELECT COUNT(*) as count FROM products").get() as { count: number };
 console.log(`\nDone! ${count.count} products inserted.`);
 
-// Show category breakdown
 const categories = db.prepare(
   "SELECT category, COUNT(*) as count FROM products GROUP BY category"
 ).all() as { category: string; count: number }[];

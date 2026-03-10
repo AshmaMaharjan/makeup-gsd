@@ -42,30 +42,21 @@ export default function AddToCartButton({
     }
   }
 
-  const baseStyle =
-    "font-medium rounded-lg text-white transition-colors duration-200";
-
-  const statusStyle =
-    status === "added"
-      ? "bg-emerald-500 hover:bg-emerald-600"
-      : "bg-rose-400 hover:bg-rose-500";
-
-  const label =
-    status === "idle"
-      ? "Add to Cart"
-      : status === "adding"
-        ? "Adding..."
-        : "\u2713 Added";
-
   return (
     <button
       onClick={handleClick}
       disabled={status === "adding"}
-      className={`${baseStyle} ${statusStyle} ${className} ${
-        status === "adding" ? "opacity-70 cursor-wait" : ""
-      }`}
+      className={`font-medium rounded-xl text-sm transition-all duration-200 ${
+        status === "added"
+          ? "bg-emerald-500 text-white shadow-sm"
+          : "bg-gray-900 hover:bg-gray-800 text-white shadow-sm hover:shadow"
+      } ${status === "adding" ? "opacity-70 cursor-wait" : ""} ${className}`}
     >
-      {label}
+      {status === "idle"
+        ? "Add to Cart"
+        : status === "adding"
+          ? "Adding..."
+          : "\u2713 Added"}
     </button>
   );
 }

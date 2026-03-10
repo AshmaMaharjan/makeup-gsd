@@ -12,7 +12,7 @@ const categoryMeta: Record<string, { name: string; color: string }> = {
 
 export default function Home() {
   const featuredProducts = db
-    .prepare("SELECT * FROM products ORDER BY RANDOM() LIMIT 6")
+    .prepare("SELECT * FROM products ORDER BY RANDOM() LIMIT 8")
     .all() as Product[];
 
   const categoryCounts = db
@@ -20,28 +20,23 @@ export default function Home() {
     .all() as { category: string; count: number }[];
 
   return (
-    <main>
+    <div>
       <HeroBanner />
 
-      <div className="max-w-7xl mx-auto px-6 py-12">
-        {/* Featured Products */}
-        <section className="mb-16">
-          <h2 className="text-2xl font-bold text-rose-400 mb-8">
-            Featured Products
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        </section>
-
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
         {/* Shop by Category */}
-        <section>
-          <h2 className="text-2xl font-bold text-rose-400 mb-8">
-            Shop by Category
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <section className="mb-16">
+          <div className="flex items-end justify-between mb-8">
+            <div>
+              <h2 className="text-2xl font-bold text-gray-900">
+                Shop by Category
+              </h2>
+              <p className="text-sm text-gray-500 mt-1">
+                Find exactly what you&apos;re looking for
+              </p>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             {categoryCounts.map(({ category, count }) => {
               const meta = categoryMeta[category] || {
                 name: category,
@@ -59,7 +54,35 @@ export default function Home() {
             })}
           </div>
         </section>
+
+        {/* Trending Products */}
+        <section>
+          <div className="flex items-end justify-between mb-8">
+            <div>
+              <h2 className="text-2xl font-bold text-gray-900">
+                Trending Now
+              </h2>
+              <p className="text-sm text-gray-500 mt-1">
+                Our most popular picks this season
+              </p>
+            </div>
+            <a
+              href="/products"
+              className="text-sm font-medium text-rose-500 hover:text-rose-600 transition-colors hidden sm:flex items-center gap-1"
+            >
+              View all
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+            {featuredProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </section>
       </div>
-    </main>
+    </div>
   );
 }

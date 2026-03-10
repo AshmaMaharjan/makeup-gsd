@@ -13,23 +13,23 @@ export default function ProductDetailActions({
   const [quantity, setQuantity] = useState(1);
 
   return (
-    <div className="mt-8 flex items-center gap-4">
-      <div className="flex items-center border border-pink-200 rounded-lg overflow-hidden">
+    <div className="flex items-center gap-4">
+      <div className="flex items-center border border-gray-200 rounded-xl overflow-hidden">
         <button
           onClick={() => setQuantity((q) => Math.max(1, q - 1))}
           disabled={quantity <= 1}
-          className={`px-3 py-2 text-gray-600 hover:bg-pink-50 transition-colors ${
-            quantity <= 1 ? "opacity-50 cursor-not-allowed" : ""
+          className={`w-11 h-11 flex items-center justify-center text-gray-600 hover:bg-gray-50 transition-colors text-lg ${
+            quantity <= 1 ? "opacity-30 cursor-not-allowed" : ""
           }`}
         >
           -
         </button>
-        <span className="px-4 py-2 bg-pink-50 font-medium text-gray-700">
+        <span className="w-12 text-center font-medium text-gray-900 text-sm">
           {quantity}
         </span>
         <button
           onClick={() => setQuantity((q) => q + 1)}
-          className="px-3 py-2 text-gray-600 hover:bg-pink-50 transition-colors"
+          className="w-11 h-11 flex items-center justify-center text-gray-600 hover:bg-gray-50 transition-colors text-lg"
         >
           +
         </button>
@@ -37,7 +37,7 @@ export default function ProductDetailActions({
       <AddToCartButton
         productId={productId}
         quantity={quantity}
-        className="px-8 py-3"
+        className="flex-1 py-3 text-base"
       />
     </div>
   );
