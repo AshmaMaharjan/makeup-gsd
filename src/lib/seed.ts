@@ -2,6 +2,7 @@ import db from "./db";
 
 interface SeedProduct {
   name: string;
+  slug: string;
   description: string;
   price: number;
   category: "lips" | "eyes" | "face";
@@ -10,10 +11,15 @@ interface SeedProduct {
   imageUrl: string;
 }
 
+function slugify(name: string): string {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
+
 const products: SeedProduct[] = [
   // LIPS (8 products)
   {
     name: "Velvet Matte Lipstick",
+    slug: "velvet-matte-lipstick",
     description: "A rich, full-coverage matte lipstick that glides on smoothly and lasts all day. Available in a stunning deep rose shade.",
     price: 24.99,
     category: "lips",
@@ -23,6 +29,7 @@ const products: SeedProduct[] = [
   },
   {
     name: "Satin Kiss Lip Gloss",
+    slug: "satin-kiss-lip-gloss",
     description: "A high-shine, non-sticky lip gloss that delivers mirror-like brilliance with a hint of berry tint.",
     price: 18.99,
     category: "lips",
@@ -32,6 +39,7 @@ const products: SeedProduct[] = [
   },
   {
     name: "Perfect Line Lip Liner",
+    slug: "perfect-line-lip-liner",
     description: "A creamy, long-wearing lip liner that defines and shapes lips with precision. Pairs perfectly with any lipstick.",
     price: 15.99,
     category: "lips",
@@ -41,6 +49,7 @@ const products: SeedProduct[] = [
   },
   {
     name: "Bloom Rose Lipstick",
+    slug: "bloom-rose-lipstick",
     description: "A nourishing, buildable lipstick infused with rose extract. Delivers a beautiful satin finish in a classic red tone.",
     price: 28.99,
     category: "lips",
@@ -50,6 +59,7 @@ const products: SeedProduct[] = [
   },
   {
     name: "Crystal Plump Gloss",
+    slug: "crystal-plump-gloss",
     description: "A volumizing lip gloss with light-reflecting particles that make lips look fuller and more luminous.",
     price: 21.99,
     category: "lips",
@@ -59,6 +69,7 @@ const products: SeedProduct[] = [
   },
   {
     name: "Luxe Cream Lipstick",
+    slug: "luxe-cream-lipstick",
     description: "A weightless cream lipstick that delivers bold color payoff with a comfortable, hydrating formula.",
     price: 32.99,
     category: "lips",
@@ -68,6 +79,7 @@ const products: SeedProduct[] = [
   },
   {
     name: "Nude Bliss Lip Liner",
+    slug: "nude-bliss-lip-liner",
     description: "A smooth-glide lip liner in a universally flattering nude shade. Prevents feathering and extends lipstick wear.",
     price: 16.99,
     category: "lips",
@@ -77,6 +89,7 @@ const products: SeedProduct[] = [
   },
   {
     name: "Berry Burst Lip Tint",
+    slug: "berry-burst-lip-tint",
     description: "A lightweight, water-based lip tint that gives a natural flush of berry color that lasts through meals.",
     price: 19.99,
     category: "lips",
@@ -88,6 +101,7 @@ const products: SeedProduct[] = [
   // EYES (7 products)
   {
     name: "Smoky Nights Palette",
+    slug: "smoky-nights-palette",
     description: "A 12-shade eyeshadow palette with velvety mattes and shimmering metallics, perfect for creating dramatic smoky eyes.",
     price: 38.99,
     category: "eyes",
@@ -97,6 +111,7 @@ const products: SeedProduct[] = [
   },
   {
     name: "Precision Gel Eyeliner",
+    slug: "precision-gel-eyeliner",
     description: "A waterproof gel eyeliner that delivers intense color with a single stroke. Stays smudge-free for up to 16 hours.",
     price: 22.99,
     category: "eyes",
@@ -106,6 +121,7 @@ const products: SeedProduct[] = [
   },
   {
     name: "Volume Max Mascara",
+    slug: "volume-max-mascara",
     description: "A volumizing mascara with a curved brush that lifts, separates, and adds dramatic volume to every lash.",
     price: 26.99,
     category: "eyes",
@@ -115,6 +131,7 @@ const products: SeedProduct[] = [
   },
   {
     name: "Petal Shimmer Palette",
+    slug: "petal-shimmer-palette",
     description: "A romantic 9-shade palette featuring soft pinks, golds, and mauves with buttery-smooth pigmentation.",
     price: 34.99,
     category: "eyes",
@@ -124,6 +141,7 @@ const products: SeedProduct[] = [
   },
   {
     name: "Cat Eye Liquid Liner",
+    slug: "cat-eye-liquid-liner",
     description: "A felt-tip liquid liner with a flexible brush for effortless winged liner looks. Jet-black and ultra-precise.",
     price: 20.99,
     category: "eyes",
@@ -133,6 +151,7 @@ const products: SeedProduct[] = [
   },
   {
     name: "Lash Drama Mascara",
+    slug: "lash-drama-mascara",
     description: "A lengthening mascara that adds stunning length without clumping. The slim wand reaches every corner lash.",
     price: 24.99,
     category: "eyes",
@@ -142,6 +161,7 @@ const products: SeedProduct[] = [
   },
   {
     name: "Sunset Glow Palette",
+    slug: "sunset-glow-palette",
     description: "A warm-toned palette with 10 shades ranging from golden peach to deep burgundy. Perfect for everyday to evening looks.",
     price: 42.99,
     category: "eyes",
@@ -153,6 +173,7 @@ const products: SeedProduct[] = [
   // FACE (7 products)
   {
     name: "Flawless Silk Foundation",
+    slug: "flawless-silk-foundation",
     description: "A medium-to-full coverage liquid foundation with a natural satin finish. Blends seamlessly for an airbrushed look.",
     price: 36.99,
     category: "face",
@@ -162,6 +183,7 @@ const products: SeedProduct[] = [
   },
   {
     name: "Bright Eyes Concealer",
+    slug: "bright-eyes-concealer",
     description: "A hydrating, crease-proof concealer that instantly brightens under-eyes and covers blemishes with a radiant finish.",
     price: 22.99,
     category: "face",
@@ -171,6 +193,7 @@ const products: SeedProduct[] = [
   },
   {
     name: "Rose Petal Blush",
+    slug: "rose-petal-blush",
     description: "A silky powder blush that adds a natural flush of color to cheeks. Buildable formula with a soft matte finish.",
     price: 25.99,
     category: "face",
@@ -180,6 +203,7 @@ const products: SeedProduct[] = [
   },
   {
     name: "Sun-Kissed Bronzer",
+    slug: "sun-kissed-bronzer",
     description: "A matte bronzer that warms up the complexion and adds natural-looking dimension. Perfect for contouring and all-over glow.",
     price: 29.99,
     category: "face",
@@ -189,6 +213,7 @@ const products: SeedProduct[] = [
   },
   {
     name: "Glass Skin Primer",
+    slug: "glass-skin-primer",
     description: "A smoothing primer that minimizes pores and creates a dewy, glass-like base for makeup. Extends foundation wear up to 12 hours.",
     price: 28.99,
     category: "face",
@@ -198,6 +223,7 @@ const products: SeedProduct[] = [
   },
   {
     name: "Matte Perfection Foundation",
+    slug: "matte-perfection-foundation",
     description: "A lightweight, oil-free foundation that controls shine and blurs imperfections for a flawless matte finish all day.",
     price: 34.99,
     category: "face",
@@ -207,6 +233,7 @@ const products: SeedProduct[] = [
   },
   {
     name: "Dewy Glow Highlighter",
+    slug: "dewy-glow-highlighter",
     description: "A luminous powder highlighter that catches the light for a stunning, lit-from-within radiance on cheekbones and brow bones.",
     price: 27.99,
     category: "face",
@@ -221,8 +248,8 @@ db.prepare("DELETE FROM products").run();
 
 // Insert products
 const insert = db.prepare(
-  `INSERT INTO products (name, description, price, category, subcategory, brand, imageUrl)
-   VALUES (@name, @description, @price, @category, @subcategory, @brand, @imageUrl)`
+  `INSERT INTO products (name, slug, description, price, category, subcategory, brand, imageUrl)
+   VALUES (@name, @slug, @description, @price, @category, @subcategory, @brand, @imageUrl)`
 );
 
 const insertAll = db.transaction((items: SeedProduct[]) => {

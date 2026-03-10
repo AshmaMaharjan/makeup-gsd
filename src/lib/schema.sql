@@ -1,6 +1,7 @@
 CREATE TABLE IF NOT EXISTS products (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   name TEXT NOT NULL,
+  slug TEXT NOT NULL UNIQUE,
   description TEXT NOT NULL,
   price REAL NOT NULL,
   category TEXT NOT NULL CHECK(category IN ('lips', 'eyes', 'face')),
@@ -11,6 +12,7 @@ CREATE TABLE IF NOT EXISTS products (
 );
 
 CREATE INDEX IF NOT EXISTS idx_products_category ON products(category);
+CREATE INDEX IF NOT EXISTS idx_products_slug ON products(slug);
 
 CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
