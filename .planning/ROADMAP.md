@@ -73,10 +73,12 @@ Plans:
   3. User can change item quantities and remove items from the cart
   4. User can proceed to checkout, fill in a shipping form, and submit the order
   5. User sees an order confirmation page with order details after completing checkout
-**Plans**: TBD
+**Plans:** 3 plans
 
 Plans:
-- [ ] 04-01: TBD
+- [ ] 04-01-PLAN.md — Cart API routes and Add to Cart button activation
+- [ ] 04-02-PLAN.md — Cart page with quantity controls and item management
+- [ ] 04-03-PLAN.md — Checkout page with shipping form and order confirmation
 
 ## Progress
 
@@ -88,4 +90,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | 1. Foundation | 2/2 | Complete | 2026-03-10 |
 | 2. Product Browsing | 2/2 | Complete   | 2026-03-10 |
 | 3. Authentication | 2/2 | Complete   | 2026-03-10 |
-| 4. Cart and Checkout | 0/? | Not started | - |
+| 4. Cart and Checkout | 0/3 | Not started | - |
