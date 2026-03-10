@@ -3,7 +3,7 @@ import path from "path";
 import fs from "fs";
 
 const DB_PATH = path.join(process.cwd(), "glamcart.db");
-const SCHEMA_PATH = path.join(__dirname, "schema.sql");
+const SCHEMA_PATH = path.join(process.cwd(), "src", "lib", "schema.sql");
 
 let _db: Database.Database | null = null;
 
