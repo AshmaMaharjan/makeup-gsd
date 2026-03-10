@@ -9,8 +9,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Products
 
-- [ ] **PROD-01**: User can view a grid listing of all makeup products with image, name, and price
-- [ ] **PROD-02**: User can view a product detail page with full info (image, name, description, price)
+- [x] **PROD-01**: User can view a grid listing of all makeup products with image, name, and price
+- [x] **PROD-02**: User can view a product detail page with full info (image, name, description, price)
 - [ ] **PROD-03**: User can search products by name and see matching results
 
 ### Authentication
@@ -70,8 +70,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| PROD-01 | Phase 2 | Pending |
-| PROD-02 | Phase 2 | Pending |
+| PROD-01 | Phase 2 | Complete |
+| PROD-02 | Phase 2 | Complete |
 | PROD-03 | Phase 2 | Pending |
 | AUTH-01 | Phase 3 | Pending |
 | AUTH-02 | Phase 3 | Pending |
