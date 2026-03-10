@@ -42,10 +42,11 @@ Plans:
   1. User sees a grid of all makeup products with image, name, and price on the products page
   2. User can click a product card to view a detail page with full info (image, name, description, price)
   3. User can type a product name in a search bar and see matching results filtered in real time
-**Plans**: TBD
+**Plans:** 2 plans
 
 Plans:
-- [ ] 02-01: TBD
+- [ ] 02-01-PLAN.md — Product listing grid page and product detail page with slug-based routing
+- [ ] 02-02-PLAN.md — Search bar in navigation with server-side product filtering
 
 ### Phase 3: Authentication
 **Goal**: Users can securely create accounts and maintain sessions across the application
@@ -84,6 +85,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete | 2026-03-10 |
-| 2. Product Browsing | 0/? | Not started | - |
+| 2. Product Browsing | 0/2 | Not started | - |
 | 3. Authentication | 0/? | Not started | - |
 | 4. Cart and Checkout | 0/? | Not started | - |
