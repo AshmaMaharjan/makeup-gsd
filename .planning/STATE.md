@@ -57,6 +57,7 @@ Progress: [██████████] 100%
 | Phase 03 P01 | 5min | 2 tasks | 6 files |
 | Phase 03 P02 | 4min | 3 tasks | 6 files |
 | Phase 04 P01 | 2min | 2 tasks | 6 files |
+| Phase 04 P02 | 2min | 2 tasks | 3 files |
 | Phase 04 P03 | 2min | 2 tasks | 4 files |
 
 ## Accumulated Context
@@ -87,6 +88,8 @@ Recent decisions affecting current work:
 - [03-02]: Pastel pink theme maintained: rose-400 accents, pink-50 backgrounds
 - [04-01]: Separate ProductDetailActions client component to keep product detail page as server component
 - [04-01]: window.location redirect on 401 instead of useRouter to keep AddToCartButton simple
+- [04-02]: Separate CartPageClient file for client component to keep page.tsx as server component with metadata
+- [04-02]: Optimistic UI for quantity changes with rollback on API failure
 - [Phase 04]: Separate CheckoutClient component for form state since Next.js requires use client for interactive forms
 
 ### Pending Todos
