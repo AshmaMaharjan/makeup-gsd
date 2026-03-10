@@ -15,9 +15,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Authentication
 
-- [ ] **AUTH-01**: User can register with email and password
-- [ ] **AUTH-02**: User can log in and stay logged in across page navigations
-- [ ] **AUTH-03**: User can log out from any page
+- [x] **AUTH-01**: User can register with email and password
+- [x] **AUTH-02**: User can log in and stay logged in across page navigations
+- [x] **AUTH-03**: User can log out from any page
 
 ### Cart & Checkout
 
@@ -73,9 +73,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PROD-01 | Phase 2 | Complete |
 | PROD-02 | Phase 2 | Complete |
 | PROD-03 | Phase 2 | Complete |
-| AUTH-01 | Phase 3 | Pending |
-| AUTH-02 | Phase 3 | Pending |
-| AUTH-03 | Phase 3 | Pending |
+| AUTH-01 | Phase 3 | Complete |
+| AUTH-02 | Phase 3 | Complete |
+| AUTH-03 | Phase 3 | Complete |
 | CART-01 | Phase 4 | Pending |
 | CART-02 | Phase 4 | Pending |
 | CART-03 | Phase 4 | Pending |
