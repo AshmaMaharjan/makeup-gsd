@@ -57,10 +57,11 @@ Plans:
   2. User can log in and remain logged in across page navigations and browser refreshes
   3. User can log out from any page and is redirected appropriately
   4. Protected routes (cart, checkout) redirect unauthenticated users to the login page
-**Plans**: TBD
+**Plans:** 2 plans
 
 Plans:
-- [ ] 03-01: TBD
+- [ ] 03-01-PLAN.md — Auth backend: JWT helpers, register/login/logout API routes, middleware
+- [ ] 03-02-PLAN.md — Auth UI: login/register pages, avatar dropdown, nav auth state
 
 ### Phase 4: Cart and Checkout
 **Goal**: Users can build a shopping cart and complete a simulated purchase
@@ -86,5 +87,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete | 2026-03-10 |
 | 2. Product Browsing | 2/2 | Complete   | 2026-03-10 |
-| 3. Authentication | 0/? | Not started | - |
+| 3. Authentication | 0/2 | Not started | - |
 | 4. Cart and Checkout | 0/? | Not started | - |
